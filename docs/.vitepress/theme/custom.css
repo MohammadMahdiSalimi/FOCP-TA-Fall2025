@@ -34,7 +34,6 @@ html {
   letter-spacing: 0;
 }
 
-/* نوار بالا: شیشه‌ای مات‌تر و یکدست */
 .VPNavBar,
 .VPNavBar.has-sidebar {
   background-color: var(--nav-glass-bg) !important;
@@ -62,7 +61,6 @@ html {
   background-color: transparent !important;
 }
 
-/* دکمه باز/بسته کردن سایدبار کل تمرین‌ها */
 .course-sidebar-toggle {
   display: none;
   align-items: center;
@@ -94,7 +92,6 @@ html {
   font-weight: 500;
 }
 
-/* باکس جستجو هماهنگ و خوانا با دکمه فهرست */
 .VPNavBarSearch {
   display: flex;
   align-items: center;
