@@ -1,5 +1,5 @@
 {
-  "name": "focp-fall2025",
+  "name": "focp-ta-fall2025",
   "compatibility_date": "2026-12-05",
   "assets": {
     "directory": "./docs/.vitepress/dist"
