@@ -1,0 +1,14 @@
+# Node & VitePress
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# C compiled binaries
+*.o
+*.out
+*.exe
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
