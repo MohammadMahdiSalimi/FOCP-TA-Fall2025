@@ -1,0 +1,440 @@
+:root {
+  --vp-font-family-base: 'Vazirmatn', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --vp-font-family-mono: ui-monospace, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
+
+  --vp-c-brand-1: #8a6d3b;
+  --vp-c-brand-2: #7a5f33;
+  --vp-c-brand-3: #6b5230;
+  --vp-c-brand-soft: rgba(138, 109, 59, 0.12);
+
+  --vp-sidebar-width: 300px;
+  --vp-layout-max-width: 1440px;
+
+  --nav-glass-bg: rgba(255, 255, 255, 0.84);
+  --nav-btn-bg: rgba(0, 0, 0, 0.04);
+  --nav-btn-border: rgba(0, 0, 0, 0.12);
+}
+
+.dark {
+  --vp-c-brand-1: #c9a86a;
+  --vp-c-brand-2: #b8975a;
+  --vp-c-brand-3: #a78650;
+  --vp-c-brand-soft: rgba(201, 168, 106, 0.14);
+
+  --vp-button-brand-text: #1b1b1f;
+  --vp-button-brand-hover-text: #1b1b1f;
+  --vp-button-brand-active-text: #1b1b1f;
+
+  --nav-glass-bg: rgba(27, 27, 31, 0.84);
+  --nav-btn-bg: rgba(255, 255, 255, 0.06);
+  --nav-btn-border: rgba(255, 255, 255, 0.14);
+}
+
+html {
+  letter-spacing: 0;
+}
+
+/* نوار بالا: شیشه‌ای مات‌تر و یکدست */
+.VPNavBar,
+.VPNavBar.has-sidebar {
+  background-color: var(--nav-glass-bg) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.VPNavBar.has-sidebar .wrapper,
+.VPNavBar.has-sidebar .container > .title,
+.VPNavBar.has-sidebar .content,
+.VPNavBar.has-sidebar .content-body {
+  background-color: transparent !important;
+}
+
+.VPNavBar .divider,
+.VPNavBar.has-sidebar .curtain {
+  display: none !important;
+}
+
+.VPNavBarTitle .title {
+  width: auto !important;
+  padding: 0 !important;
+  border-bottom: none !important;
+  background-color: transparent !important;
+}
+
+/* دکمه باز/بسته کردن سایدبار کل تمرین‌ها */
+.course-sidebar-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  height: 40px;
+  padding: 0 0.85rem;
+  margin-inline-end: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--nav-btn-border);
+  background-color: var(--nav-btn-bg);
+  color: var(--vp-c-text-1);
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.course-sidebar-toggle:hover,
+.course-sidebar-toggle.active {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-soft);
+}
+
+.VPNavBarMenuLink {
+  padding: 0 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* باکس جستجو هماهنگ و خوانا با دکمه فهرست */
+.VPNavBarSearch {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem !important;
+  margin: 0;
+}
+
+.VPNavBarSearch .DocSearch-Button,
+.VPNavBarSearch button.DocSearch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 40px;
+  min-width: 175px;
+  padding: 0 0.85rem;
+  border-radius: 8px;
+  background-color: var(--nav-btn-bg);
+  border: 1px solid var(--nav-btn-border);
+  direction: rtl;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.VPNavBarSearch .DocSearch-Button:hover,
+.VPNavBarSearch button.DocSearch:hover {
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-soft);
+}
+
+.VPNavBarSearch .DocSearch-Button-Container {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.VPNavBarSearch .DocSearch-Search-Icon {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.VPNavBarSearch .DocSearch-Button-Placeholder {
+  padding: 0;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.VPNavBarSearch .DocSearch-Button-Keys {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: auto;
+  margin: 0;
+  padding: 0;
+  direction: ltr;
+}
+
+.VPNavBarSearch .DocSearch-Button-Key {
+  margin: 0;
+  padding: 0 0.35rem;
+  font-size: 0.72rem;
+}
+
+.VPSidebar .group + .group {
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+}
+
+.VPSidebarItem .text {
+  line-height: 1.9;
+  font-size: 0.92rem;
+}
+
+.VPSidebarItem.level-0 > .item .text {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.VPSidebarItem .link {
+  padding-block: 0.3rem;
+}
+
+.VPDocAsideOutline .content {
+  border-left: none !important;
+  border-right: 1px solid var(--vp-c-divider);
+  padding-left: 0 !important;
+  padding-right: 16px !important;
+}
+
+.VPDocAsideOutline .outline-marker {
+  left: auto !important;
+  right: -1px !important;
+}
+
+.VPDocAsideOutline .outline-title {
+  font-size: 0.9rem;
+  line-height: 2;
+}
+
+.VPDocAsideOutline .outline-link {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.9;
+  padding-block: 0.2rem;
+  font-size: 0.85rem;
+}
+
+.vp-doc {
+  line-height: 2;
+}
+
+.vp-doc h1 {
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.vp-doc h2 {
+  margin: 2.75rem 0 1rem;
+  padding-top: 1.75rem;
+  letter-spacing: 0;
+  line-height: 1.7;
+}
+
+.vp-doc h3 {
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 2;
+}
+
+.vp-doc ul,
+.vp-doc ol {
+  padding-left: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.vp-doc blockquote {
+  padding-left: 0;
+  padding-inline-start: 1rem;
+  border-left: 0;
+  border-inline-start: 2px solid var(--vp-c-divider);
+}
+
+.vp-doc th,
+.vp-doc td {
+  text-align: start;
+}
+
+.vp-doc a,
+.vp-doc a:hover,
+.vp-doc .custom-block a,
+.vp-doc .custom-block a:hover {
+  text-decoration: none;
+}
+
+.vp-doc .custom-block a {
+  font-weight: 600;
+}
+
+.vp-doc .custom-block {
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+}
+
+.vp-doc .custom-block .custom-block-title {
+  margin-bottom: 0.4rem;
+}
+
+.vp-doc div[class*='language-'],
+.vp-doc div[class*='language-'] pre,
+.vp-doc div[class*='language-'] code {
+  direction: ltr;
+  text-align: left;
+}
+
+.vp-doc :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.vp-doc mjx-container {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.vp-doc mjx-container > svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@media (max-width: 640px) {
+  .VPNavBarSearch .DocSearch-Button,
+  .VPNavBarSearch button.DocSearch {
+    min-width: auto;
+  }
+
+  .vp-doc h2 {
+    margin-top: 2.25rem;
+    padding-top: 1.25rem;
+  }
+}
+
+@media (max-width: 959px) {
+  .VPSidebar {
+    left: auto !important;
+    right: 0 !important;
+    transform: translateX(100%);
+  }
+
+  .VPSidebar.open {
+    transform: translateX(0);
+  }
+}
+
+@media (min-width: 960px) {
+  .course-sidebar-toggle {
+    display: inline-flex;
+  }
+
+  .VPNavBar.has-sidebar .container > .title {
+    left: auto !important;
+    right: 0 !important;
+    width: var(--vp-sidebar-width) !important;
+    padding-left: 24px !important;
+    padding-right: 32px !important;
+  }
+
+  .VPNavBar.has-sidebar .content {
+    padding-left: 32px !important;
+    padding-right: var(--vp-sidebar-width) !important;
+  }
+
+  html:not(.course-sidebar-open) .VPSidebar {
+    left: auto !important;
+    right: 0 !important;
+    transform: translateX(100%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  html:not(.course-sidebar-open) .VPContent.has-sidebar,
+  html:not(.course-sidebar-open) .VPLocalNav.has-sidebar,
+  html:not(.course-sidebar-open) .VPFooter.has-sidebar {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    transition: padding-right 0.25s ease;
+  }
+
+  html.course-sidebar-open .VPSidebar {
+    left: auto !important;
+    right: 0 !important;
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    border-right: none !important;
+    border-left: 1px solid var(--vp-c-divider);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  html.course-sidebar-open .VPContent.has-sidebar,
+  html.course-sidebar-open .VPLocalNav.has-sidebar,
+  html.course-sidebar-open .VPFooter.has-sidebar {
+    padding-left: 0 !important;
+    padding-right: var(--vp-sidebar-width) !important;
+    transition: padding-right 0.25s ease;
+  }
+
+  html.course-sidebar-open .VPDoc .aside {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPNavBar.has-sidebar .container > .title {
+    padding-left: 24px !important;
+    padding-right: max(32px, calc((100% - (var(--vp-layout-max-width) - 64px)) / 2)) !important;
+    width: calc((100% - (var(--vp-layout-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px) !important;
+  }
+
+  .VPNavBar.has-sidebar .content {
+    padding-left: calc((100% - var(--vp-layout-max-width)) / 2 + 32px) !important;
+    padding-right: calc((100% - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width)) !important;
+  }
+
+  .VPSidebar {
+    padding-left: 32px !important;
+    padding-right: max(32px, calc((100% - (var(--vp-layout-max-width) - 64px)) / 2)) !important;
+    width: calc((100% - (var(--vp-layout-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px) !important;
+  }
+
+  html.course-sidebar-open .VPContent.has-sidebar,
+  html.course-sidebar-open .VPLocalNav.has-sidebar,
+  html.course-sidebar-open .VPFooter.has-sidebar {
+    padding-left: 0 !important;
+    padding-right: calc((100% - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width)) !important;
+  }
+  .VPNavBar .appearance::before {
+    margin-right: 8px !important;
+    margin-left: 16px !important;
+  }
+
+  .VPNavBar .social-links {
+    margin-right: 0 !important;
+    margin-left: -8px !important;
+  }
+
+  .VPNavBar .social-links::before {
+    margin-right: 16px !important;
+    margin-left: 8px !important;
+  }
+}
+@media (min-width: 1280px) {
+  .VPNavBar .social-links,
+  .VPNavBar .VPNavBarSocialLinks {
+    margin-right: 0 !important;
+    margin-left: -8px !important;
+  }
+
+  .VPNavBar .social-links::before,
+  .VPNavBar .VPNavBarSocialLinks::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .VPNavBar .VPNavBarAppearance {
+    gap: 16px !important;
+    margin-inline: 8px !important;
+  }
+
+  .VPNavBar .VPNavBarAppearance::before,
+  .VPNavBar .VPNavBarAppearance::after {
+    content: '' !important;
+    display: block !important;
+    width: 1px !important;
+    height: 24px !important;
+    margin: 0 !important;
+    background-color: var(--vp-c-divider) !important;
+  }
+}
