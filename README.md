@@ -4,7 +4,7 @@
 
 This repository serves as a comprehensive archive of all assignments, supplementary attachments, and final project specifications for the **Fundamentals of Computer & Programming** course, conducted during the Fall 2025 academic semester at the University of Hormozgan.
 
-> 🌐 **Course Archive Website:** [Access & Download Materials](https://focp-ta-fall2025.mohammadmahdisalimi.workers.dev)
+[![Course Archive Website](https://img.shields.io/badge/Course_Archive_Website-Access_%26_Download-2563EB?style=for-the-badge&logo=vitepress&logoColor=white)](https://focp-ta-fall2025.mohammadmahdisalimi.workers.dev/)
 
 ---
 
